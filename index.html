@@ -426,55 +426,48 @@ textarea{min-height:220px;line-height:1.6}
  .slide.l5 .cqrow{font-size:calc(var(--szf,.78)*10px*var(--cs-qf,1))}
 }
 
-/* ===== v3.13 Khayrul Tutorial layout (built-in layout 5) =====
-   Exact replica of the screenshot layout. Black slide; board name centred
-   at the top (white); "Khayrul Tutorial" text top-right (white + blue,
-   Barlow Condensed Bold — the screenshot's brand font, cap height and
-   width both match at the template size); question column on the right
-   half; stimulus yellow with a blue »; sub "(গ)"/"(ঘ)" blue + white text.
-   Fonts/colours are ATTACHED to this layout (fixed, not the project
-   theme/accent) — separable later if he asks. Sizes are the template
-   sizes (× --szf, like every other layout); the phone media query
-   shrinks them the same way the other layouts shrink. */
-.slide.l5.kt{position:relative;background:#000;color:#fff}
-.slide.l5.kt .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:calc(var(--szf,.78)*28px) calc(var(--szf,.78)*31px) 0}
+/* ===== v3.14 Khayrul Tutorial layout (built-in layout 5) — sizes fixed =====
+   v3.13 sized the fonts from the screenshot's LINE PITCH (assumed
+   line-height 1.18) and came out ~1.6x too big on desktop, ~2.9x too big
+   on phones. The screenshot's real line-height is ~1.6, so the true font
+   is much smaller. All sizes below are measured from the screenshot as %
+   of SLIDE WIDTH (PIL glyph bands) and written in cqw, so the layout
+   scales proportionally at EVERY width — desktop 920px, phone ~335px,
+   PDF clone 960px, Try view. Measured: stimulus 1.65%, board 2.83%,
+   brand cap height 3.35% (font 4.8%), stimulus line pitch 1.61x,
+   stimulus->sub gap 3.0%, body top 19%. NO phone media query anymore —
+   cqw already shrinks everything on small screens. */
+.slide.l5.kt{position:relative;container-type:inline-size;background:#000;color:#fff}
+.slide.l5.kt .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:2.2cqw 3.2cqw 0}
 .slide.l5.kt .top .logo{visibility:hidden;min-height:0}
 .slide.l5.kt .top .mid{text-align:center}
-.slide.l5.kt .top .mid span{display:inline-block;background:transparent;border:none;color:#fff;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:calc(var(--szf,.78)*32px);line-height:1.2;padding:0;white-space:nowrap}
+.slide.l5.kt .top .mid span{display:inline-block;background:transparent;border:none;color:#fff;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:2.7cqw;line-height:1.2;padding:0;white-space:nowrap}
 .slide.l5.kt .top .right{text-align:right;color:#fff;padding-top:0}
-.slide.l5.kt .top .right .kt-brand{font-family:'QB-bc',sans-serif;font-weight:700;font-size:calc(var(--szf,.78)*54px);line-height:1;letter-spacing:0;white-space:nowrap}
+.slide.l5.kt .top .right .kt-brand{font-family:'QB-bc',sans-serif;font-weight:700;font-size:4.8cqw;line-height:1;letter-spacing:0;white-space:nowrap}
 .slide.l5.kt .top .right .kt-brand .kt-b{color:#0d84f0}
 .slide.l5.kt .en,.slide.l5.kt .en-h{font-family:'Hind Siliguri',sans-serif}
 .slide.l5.kt .body{position:absolute;left:49.5%;right:6.5%;top:19%;bottom:4%;display:flex;flex-direction:column;gap:0;min-height:0;padding:0}
-.slide.l5.kt .stim{display:flex;gap:0;color:#f2f93a;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:calc(var(--szf,.78)*28px);line-height:1.18;margin:0}
-.slide.l5.kt .stim .qmark{flex:none;width:calc(var(--szf,.78)*33px);color:#0d84f0}
+.slide.l5.kt .stim{display:flex;gap:0;color:#f2f93a;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.65cqw;line-height:1.6;margin:0}
+.slide.l5.kt .stim .qmark{flex:none;width:3.4cqw;color:#0d84f0}
 .slide.l5.kt .stim .stimtx{flex:1;min-width:0}
-.slide.l5.kt .cq{flex:none;display:flex;flex-direction:column;gap:0;margin-top:calc(var(--szf,.78)*37px)}
-.slide.l5.kt .cqrow{display:flex;gap:0;color:#fff;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:calc(var(--szf,.78)*28px);line-height:1.18}
-.slide.l5.kt .cqrow b{color:#0d84f0;margin-right:calc(var(--szf,.78)*10px)}
-.slide.l5.kt .q{display:flex;gap:0;color:#f2f93a;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:calc(var(--szf,.78)*28px);line-height:1.18;margin:0}
-.slide.l5.kt .q .qmark{flex:none;width:calc(var(--szf,.78)*33px);color:#0d84f0}
+.slide.l5.kt .cq{flex:none;display:flex;flex-direction:column;gap:0;margin-top:3cqw}
+.slide.l5.kt .cqrow{display:flex;gap:0;color:#fff;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.65cqw;line-height:1.4}
+.slide.l5.kt .cqrow b{color:#0d84f0;margin-right:1cqw}
+.slide.l5.kt .q{display:flex;gap:0;color:#f2f93a;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.65cqw;line-height:1.6;margin:0}
+.slide.l5.kt .q .qmark{flex:none;width:3.4cqw;color:#0d84f0}
 .slide.l5.kt .q .qtx{flex:1;min-width:0}
-.slide.l5.kt .opts{flex:none;display:flex;flex-direction:column;gap:calc(var(--szf,.78)*10px);margin-top:calc(var(--szf,.78)*23px);padding:0;justify-content:flex-start}
-.slide.l5.kt .opt{background:transparent;border:none;border-radius:0;padding:0;color:#fff;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:calc(var(--szf,.78)*28px);line-height:1.18;text-align:left}
-.slide.l5.kt .opt b{color:#0d84f0;margin-right:calc(var(--szf,.78)*10px)}
+.slide.l5.kt .opts{flex:none;display:flex;flex-direction:column;gap:1cqw;margin-top:2.4cqw;padding:0;justify-content:flex-start}
+.slide.l5.kt .opt{background:transparent;border:none;border-radius:0;padding:0;color:#fff;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.65cqw;line-height:1.6;text-align:left}
+.slide.l5.kt .opt b{color:#0d84f0;margin-right:1cqw}
 .slide.l5.kt.sol .opt.correct{background:transparent;border:none;color:#2e9e44}
 .slide.l5.kt.sol .opt.correct b{color:#2e9e44}
-.slide.l5.kt .ansrow{color:#fff;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:calc(var(--szf,.78)*28px);line-height:1.35}
+.slide.l5.kt .ansrow{color:#fff;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.65cqw;line-height:1.35}
 .slide.l5.kt .ansrow b{color:#0d84f0}
-.slide.l5.kt .anshead{color:#0d84f0;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:calc(var(--szf,.78)*28px)}
-.slide.l5.kt .titlewrap{align-items:center;text-align:center;padding:10px 26px}
-.slide.l5.kt .title{font-size:calc(var(--szf,.78)*40px)}
-.slide.l5.kt .sub{font-size:calc(var(--szf,.78)*22px);color:#fff}
+.slide.l5.kt .anshead{color:#0d84f0;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.65cqw}
+.slide.l5.kt .titlewrap{align-items:center;text-align:center;padding:1cqw 2.7cqw}
+.slide.l5.kt .title{font-size:2.7cqw}
+.slide.l5.kt .sub{font-size:1.6cqw;color:#fff}
 .slide.l5.kt .foot{display:none}
-@media (max-width:700px){
- .slide.l5.kt .top{padding:calc(var(--szf,.78)*16px) calc(var(--szf,.78)*16px) 0}
- .slide.l5.kt .top .mid span{font-size:calc(var(--szf,.78)*22px)}
- .slide.l5.kt .top .right .kt-brand{font-size:calc(var(--szf,.78)*38px)}
- .slide.l5.kt .stim,.slide.l5.kt .cqrow,.slide.l5.kt .q,.slide.l5.kt .opt,.slide.l5.kt .ansrow,.slide.l5.kt .anshead{font-size:calc(var(--szf,.78)*20px)}
- .slide.l5.kt .stim .qmark,.slide.l5.kt .q .qmark{width:calc(var(--szf,.78)*23px)}
- .slide.l5.kt .cq{margin-top:calc(var(--szf,.78)*26px)}
-}
 /* ===== CapCut-style home + grouped settings + app light/dark mode ===== */
 .big-new{width:100%;padding:16px;font-size:18px;border-radius:var(--radius-lg);margin:4px 0 12px}
 .search{margin:0}
@@ -954,7 +947,7 @@ body.app-dark .sw.on{border-color:#fff}
 /* App version — the ONE version string shown to the user (Home + Settings).
    The service worker cache is "qbanan-" + this version (same literal in
    sw.js) — bump both together on every release. */
-var APP_VERSION = "3.13";
+var APP_VERSION = "3.14";
 /* ---------- helpers ---------- */
 var BN = {"0":"০","1":"১","2":"২","3":"৩","4":"৪","5":"৫","6":"৬","7":"৭","8":"৮","9":"৯"};
 function bn(n){ return String(n).split("").map(function(c){ return BN[c] || c; }).join(""); }
@@ -4412,8 +4405,8 @@ $("btnPptx").addEventListener("click", async function(){
         // text top-right ("Khayrul" white + "Tutorial" blue). No logo image,
         // no pill, no SSC 2027, no footer. board===undefined (title slide)
         // draws no centre text; board===null draws the sample tag.
-        if (board !== undefined) slide.addText(pptxLangRuns(board || "[নমুনা প্রশ্ন]", "Hind Siliguri", "Hind Siliguri"), { x:0, y:0.28, w:13.33, h:0.6, fontSize:fs(32), bold:true, color:"FFFFFF", align:"center", valign:"middle" });
-        slide.addText([{text:"Khayrul ", options:{color:"FFFFFF", bold:true, fontFace:"Barlow Condensed"}}, {text:"Tutorial", options:{color:"0D84F0", bold:true, fontFace:"Barlow Condensed"}}], { x:9.0, y:0.28, w:3.93, h:0.6, fontSize:fs(54), align:"right", valign:"middle" });
+        if (board !== undefined) slide.addText(pptxLangRuns(board || "[নমুনা প্রশ্ন]", "Hind Siliguri", "Hind Siliguri"), { x:0, y:0.28, w:13.33, h:0.6, fontSize:fs(33), bold:true, color:"FFFFFF", align:"center", valign:"middle" });
+        slide.addText([{text:"Khayrul ", options:{color:"FFFFFF", bold:true, fontFace:"Barlow Condensed"}}, {text:"Tutorial", options:{color:"0D84F0", bold:true, fontFace:"Barlow Condensed"}}], { x:9.0, y:0.28, w:3.93, h:0.6, fontSize:fs(59), align:"right", valign:"middle" });
         return;
       }
       if (csV){
@@ -4598,8 +4591,8 @@ $("btnPptx").addEventListener("click", async function(){
         s0.addText(pptxMathRuns(current.subject||current.title||"", bnHeadFace, enHeadFace, null, fs(28), s0, _pvSlide ? _pvSlide.querySelector(".title") : null, _pvRect(), qCol, {x:1.0, y:2.5, w:11.3, h:1, align:"center"}), { x:1.0, y:2.5, w:11.3, h:1, fontSize:fs(28), bold:true, color:qCol, align:"center" });
         s0.addText(pptxMathRuns(current.chapter||"", bnBodyFace, enBodyFace, null, fs(16), s0, _pvSlide ? _pvSlide.querySelector(".sub") : null, _pvRect(), txt, {x:1.0, y:3.5, w:11.3, h:0.6, align:"center"}), { x:1.0, y:3.5, w:11.3, h:0.6, fontSize:fs(16), color:txt, align:"center" });
       } else if (isKt){
-        s0.addText(pptxMathRuns(current.subject||current.title||"", "Hind Siliguri", "Hind Siliguri", null, fs(40), s0, _pvSlide ? _pvSlide.querySelector(".title") : null, _pvRect(), "F2F93A", {x:0.6, y:2.6, w:12.13, h:1, align:"center"}), { x:0.6, y:2.6, w:12.13, h:1, fontSize:fs(40), bold:true, color:"F2F93A", align:"center" });
-        s0.addText(pptxMathRuns(current.chapter||"", "Hind Siliguri", "Hind Siliguri", null, fs(22), s0, _pvSlide ? _pvSlide.querySelector(".sub") : null, _pvRect(), "FFFFFF", {x:0.6, y:3.6, w:12.13, h:0.6, align:"center"}), { x:0.6, y:3.6, w:12.13, h:0.6, fontSize:fs(22), color:"FFFFFF", align:"center" });
+        s0.addText(pptxMathRuns(current.subject||current.title||"", "Hind Siliguri", "Hind Siliguri", null, fs(33), s0, _pvSlide ? _pvSlide.querySelector(".title") : null, _pvRect(), "F2F93A", {x:0.6, y:2.6, w:12.13, h:1, align:"center"}), { x:0.6, y:2.6, w:12.13, h:1, fontSize:fs(33), bold:true, color:"F2F93A", align:"center" });
+        s0.addText(pptxMathRuns(current.chapter||"", "Hind Siliguri", "Hind Siliguri", null, fs(20), s0, _pvSlide ? _pvSlide.querySelector(".sub") : null, _pvRect(), "FFFFFF", {x:0.6, y:3.6, w:12.13, h:0.6, align:"center"}), { x:0.6, y:3.6, w:12.13, h:0.6, fontSize:fs(20), color:"FFFFFF", align:"center" });
       } else if (L===5){
         var tAlign = (cs.opts.qPos === "center" || cs.opts.qPos === "top-center") ? "center" : "left";
         s0.addText(pptxMathRuns(current.subject||current.title||"", bnHeadFace, enHeadFace, null, fsq(28), s0, _pvSlide ? _pvSlide.querySelector(".title") : null, _pvRect(), csQ, {x:0.6, y:2.6, w:12.13, h:1, align:tAlign}), { x:0.6, y:2.6, w:12.13, h:1, fontSize:fsq(28), bold:true, color:csQ, align:tAlign });
@@ -4628,8 +4621,8 @@ $("btnPptx").addEventListener("click", async function(){
         s = pptx.addSlide(); addHeader(s, "সৃজনশীল", bn(cq.num)+".", boardNameOf(cq.stimulus));
         stimB = ktRect(".stim") || {x:6.97, y:1.42, w:5.5, h:1.6};
         subB = ktRect(".cqrow") || {x:6.97, y:3.2, w:5.5, h:3.5};
-        s.addText([{text:"»", options:{color:"0D84F0", bold:true, fontFace:"Hind Siliguri"}}], { x:stimB.x-0.36, y:stimB.y, w:0.36, h:0.5, fontSize:fs(28), valign:"top" });
-        s.addText(pptxMathRuns(stripBoardTagAny(cq.stimulus), "Hind Siliguri", "Hind Siliguri", null, fs(28), s, _pvSlide ? _pvSlide.querySelector(".stimtx") : null, _pvRect(), "F2F93A", {x:stimB.x, y:stimB.y, w:stimB.w, h:stimB.h, valign:"top"}), { x:stimB.x, y:stimB.y, w:stimB.w, h:stimB.h, fontSize:fs(28), bold:true, color:"F2F93A", valign:"top" });
+        s.addText([{text:"»", options:{color:"0D84F0", bold:true, fontFace:"Hind Siliguri"}}], { x:stimB.x-0.45, y:stimB.y, w:0.45, h:0.5, fontSize:fs(20), valign:"top" });
+        s.addText(pptxMathRuns(stripBoardTagAny(cq.stimulus), "Hind Siliguri", "Hind Siliguri", null, fs(20), s, _pvSlide ? _pvSlide.querySelector(".stimtx") : null, _pvRect(), "F2F93A", {x:stimB.x, y:stimB.y, w:stimB.w, h:stimB.h, valign:"top"}), { x:stimB.x, y:stimB.y, w:stimB.w, h:stimB.h, fontSize:fs(20), bold:true, color:"F2F93A", valign:"top" });
         if (cq.svg || cq.photo){
           figB = ktRect(".fig") || ktRect(".pfig");
           if (figB) await addFigOrPhoto(s, cq, figB.x+figB.w/2, figB.y+figB.h/2, figB.w, figB.h);
@@ -4637,16 +4630,16 @@ $("btnPptx").addEventListener("click", async function(){
         }
         var sub = e.subs[0];
         if (sub){
-          var runs = [{text:"("+sub.k+") ", options:{color:"0D84F0", bold:true, fontFace:"Hind Siliguri"}}].concat(pptxMathRuns(sub.q, "Hind Siliguri", "Hind Siliguri", null, fs(28), s, _pvSlide ? _pvSlide.querySelector(".cqrow") : null, _pvRect(), "FFFFFF", {x:subB.x, y:subB.y, w:subB.w, h:subB.h, valign:"top"}));
-          s.addText(runs, { x:subB.x, y:subB.y, w:subB.w, h:6.9-subB.y, fontSize:fs(28), bold:true, color:"FFFFFF", valign:"top", shrinkText:true });
+          var runs = [{text:"("+sub.k+") ", options:{color:"0D84F0", bold:true, fontFace:"Hind Siliguri"}}].concat(pptxMathRuns(sub.q, "Hind Siliguri", "Hind Siliguri", null, fs(20), s, _pvSlide ? _pvSlide.querySelector(".cqrow") : null, _pvRect(), "FFFFFF", {x:subB.x, y:subB.y, w:subB.w, h:subB.h, valign:"top"}));
+          s.addText(runs, { x:subB.x, y:subB.y, w:subB.w, h:6.9-subB.y, fontSize:fs(20), bold:true, color:"FFFFFF", valign:"top", shrinkText:true });
         }
       } else if (e.t==="mcq"){
         var it = e.item;
         var solIdx = (e.sol && it.sol != null) ? it.sol : -1;
         s = pptx.addSlide(); addHeader(s, "বহুনির্বাচনী", bn(it.num)+".", boardNameOf(it.q));
         var qB = ktRect(".q") || {x:6.97, y:1.42, w:5.5, h:1.6};
-        s.addText([{text:"»", options:{color:"0D84F0", bold:true, fontFace:"Hind Siliguri"}}], { x:qB.x-0.36, y:qB.y, w:0.36, h:0.5, fontSize:fs(28), valign:"top" });
-        s.addText(pptxMathRuns(stripBoardTagAny(it.q), "Hind Siliguri", "Hind Siliguri", null, fs(28), s, _pvSlide ? _pvSlide.querySelector(".qtx") : null, _pvRect(), "F2F93A", {x:qB.x, y:qB.y, w:qB.w, h:qB.h, valign:"top"}), { x:qB.x, y:qB.y, w:qB.w, h:qB.h, fontSize:fs(28), bold:true, color:"F2F93A", valign:"top" });
+        s.addText([{text:"»", options:{color:"0D84F0", bold:true, fontFace:"Hind Siliguri"}}], { x:qB.x-0.45, y:qB.y, w:0.45, h:0.5, fontSize:fs(20), valign:"top" });
+        s.addText(pptxMathRuns(stripBoardTagAny(it.q), "Hind Siliguri", "Hind Siliguri", null, fs(20), s, _pvSlide ? _pvSlide.querySelector(".qtx") : null, _pvRect(), "F2F93A", {x:qB.x, y:qB.y, w:qB.w, h:qB.h, valign:"top"}), { x:qB.x, y:qB.y, w:qB.w, h:qB.h, fontSize:fs(20), bold:true, color:"F2F93A", valign:"top" });
         if (it.svg || it.photo){
           figB = ktRect(".fig") || ktRect(".pfig");
           if (figB) await addFigOrPhoto(s, it, figB.x+figB.w/2, figB.y+figB.h/2, figB.w, figB.h);
@@ -4663,7 +4656,7 @@ $("btnPptx").addEventListener("click", async function(){
           var lCol = correct ? "2E9E44" : "0D84F0";
           var oSvg = optSvgOf(o), oPhoto = optPhotoOf(it, oi);
           if (oSvg){
-            s.addText(letter, { x:oB.x, y:oB.y, w:0.45, h:0.6, fontSize:fs(28), bold:true, color:lCol, valign:"top", fontFace:"Hind Siliguri" });
+            s.addText(letter, { x:oB.x, y:oB.y, w:0.45, h:0.6, fontSize:fs(20), bold:true, color:lCol, valign:"top", fontFace:"Hind Siliguri" });
             try {
               var _mk = String(oSvg).replace(/\bACCENT-DARK\b/g, current.accent).replace(/\bACCENT\b/g, current.accent);
               var _tmp = document.createElement("div"); _tmp.innerHTML = _mk;
@@ -4678,7 +4671,7 @@ $("btnPptx").addEventListener("click", async function(){
               }
             } catch(_e){}
           } else if (oPhoto){
-            s.addText(letter, { x:oB.x, y:oB.y, w:0.45, h:0.6, fontSize:fs(28), bold:true, color:lCol, valign:"top", fontFace:"Hind Siliguri" });
+            s.addText(letter, { x:oB.x, y:oB.y, w:0.45, h:0.6, fontSize:fs(20), bold:true, color:lCol, valign:"top", fontFace:"Hind Siliguri" });
             var _pd = (current.photos && current.photos[oPhoto.id]) || null;
             if (_pd && _pd.data){
               try {
@@ -4689,8 +4682,8 @@ $("btnPptx").addEventListener("click", async function(){
               } catch(_e2){}
             }
           } else {
-            var oRuns = [{text:letter+" ", options:{color:lCol, bold:true, fontFace:"Hind Siliguri"}}].concat(pptxMathRuns(o, "Hind Siliguri", "Hind Siliguri", null, fs(28), s, optEls[oi]||null, _pvRect(), oCol, {x:oB.x, y:oB.y, w:oB.w, h:oB.h, valign:"top"}));
-            s.addText(oRuns, { x:oB.x, y:oB.y, w:oB.w, h:6.9-oB.y, fontSize:fs(28), bold:true, color:oCol, valign:"top", shrinkText:true });
+            var oRuns = [{text:letter+" ", options:{color:lCol, bold:true, fontFace:"Hind Siliguri"}}].concat(pptxMathRuns(o, "Hind Siliguri", "Hind Siliguri", null, fs(20), s, optEls[oi]||null, _pvRect(), oCol, {x:oB.x, y:oB.y, w:oB.w, h:oB.h, valign:"top"}));
+            s.addText(oRuns, { x:oB.x, y:oB.y, w:oB.w, h:6.9-oB.y, fontSize:fs(20), bold:true, color:oCol, valign:"top", shrinkText:true });
           }
         }
       } else if (e.t==="ans"){
@@ -4698,7 +4691,7 @@ $("btnPptx").addEventListener("click", async function(){
         var ay = 1.42;
         if (e.head){
           var headB = ktRect(".anshead");
-          s.addText(pptxLangRuns(e.head, "Hind Siliguri", "Hind Siliguri"), { x:6.97, y:headB?headB.y:1.42, w:5.5, h:0.5, fontSize:fs(28), bold:true, color:"0D84F0" });
+          s.addText(pptxLangRuns(e.head, "Hind Siliguri", "Hind Siliguri"), { x:6.97, y:headB?headB.y:1.42, w:5.5, h:0.5, fontSize:fs(20), bold:true, color:"0D84F0" });
           ay = (headB ? headB.y+headB.h+0.2 : 2.0);
         }
         var aRuns = [];
@@ -4713,12 +4706,12 @@ $("btnPptx").addEventListener("click", async function(){
           else if (_ab){ aRuns.push({text:_ab[1], options:{color:"0D84F0", bold:true, fontFace:"Hind Siliguri"}}); _body = ""; }
           var _last = (ai === e.items.length - 1);
           if (_body){
-            var _br = pptxMathRuns(_body, "Hind Siliguri", "Hind Siliguri", {color:"FFFFFF"}, fs(28), s, ansRows[ai]||null, _pvRect(), "FFFFFF", {x:6.97, y:ay, w:5.5, h:6.9-ay, valign:"top"});
+            var _br = pptxMathRuns(_body, "Hind Siliguri", "Hind Siliguri", {color:"FFFFFF"}, fs(20), s, ansRows[ai]||null, _pvRect(), "FFFFFF", {x:6.97, y:ay, w:5.5, h:6.9-ay, valign:"top"});
             _br[_br.length-1].options.breakLine = !_last;
             _br.forEach(function(r){ aRuns.push(r); });
           } else aRuns[aRuns.length-1].options.breakLine = !_last;
         });
-        if (aRuns.length) s.addText(aRuns, { x:6.97, y:ay, w:5.5, h:6.9-ay, fontSize:fs(28), valign:"top", shrinkText:true });
+        if (aRuns.length) s.addText(aRuns, { x:6.97, y:ay, w:5.5, h:6.9-ay, fontSize:fs(20), valign:"top", shrinkText:true });
       }
     }
     var plan = current._plan || [];
