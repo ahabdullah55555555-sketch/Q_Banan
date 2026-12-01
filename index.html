@@ -892,7 +892,7 @@ body.app-dark .sw.on{border-color:#fff}
 /* App version — the ONE version string shown to the user (Home + Settings).
    The service worker cache is "qbanan-" + this version (same literal in
    sw.js) — bump both together on every release. */
-var APP_VERSION = "3.9";
+var APP_VERSION = "3.10";
 /* ---------- helpers ---------- */
 var BN = {"0":"০","1":"১","2":"২","3":"৩","4":"৪","5":"৫","6":"৬","7":"৭","8":"৮","9":"৯"};
 function bn(n){ return String(n).split("").map(function(c){ return BN[c] || c; }).join(""); }
@@ -2254,7 +2254,7 @@ function parseSpecialText(text, force){
   sections.forEach(function(sec){
     if (sec.type==="CQ"){
       sec.items.forEach(function(cq){
-        if (!cq.subs || cq.subs.length!==4) errors.push("প্রশ্ন "+cq.num+": সৃজনশীলে ক খ গ ঘ — ৪টি লাগবে, পাওয়া গেছে "+(cq.subs?cq.subs.length:0)+"টি।");
+        if (!cq.subs || !cq.subs.length || cq.subs.length>4) errors.push("প্রশ্ন "+cq.num+": সৃজনশীলে ক খ গ ঘ — ১–৪টি লাগবে, পাওয়া গেছে "+(cq.subs?cq.subs.length:0)+"টি।");
       });
     }
   });
